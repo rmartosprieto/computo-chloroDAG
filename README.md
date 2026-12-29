@@ -25,18 +25,18 @@ License](https://i.creativecommons.org/l/by/4.0/80x15.png)](http://creativecommo
 We propose a novel framework for reconstructing the chronology of
 genetic regulation using causal inference based on Pearl’s theory. The
 approach proceeds in three main stages: causal discovery, causal
-inference, and chronology construction. We apply it to the and genes of
-the chloroplast in , generating four alternative maturation timeline
-models per gene, each derived from a different causal discovery
-algorithm (HC, PC, LiNGAM, or NOTEARS). Two methodological challenges
-are addressed: the presence of missing data, handled via an EM algorithm
-that jointly imputes missing values and estimates the Bayesian network,
-and the selection of the $\ell_1$-regularization parameter in NOTEARS,
-for which we introduce a stability selection strategy. The resulting
-causal models outperform the reference chronology in terms of model fit
-for , while the reference remains competitive for ; in both cases the
-retained causal effects yield concise chronological representations.
-Moreover, by combining causal reasoning with domain expertise, the
-framework enables the formulation of testable hypotheses and the design
-of targeted experimental interventions grounded in theoretical
-predictions.
+inference, and chronology construction. We apply it to the *ndhB* and
+*ndhD* genes of the chloroplast in , generating four alternative
+maturation timeline models per gene, each derived from a different
+causal discovery algorithm (HC, PC, LiNGAM, or NOTEARS). Two
+methodological challenges are addressed: the presence of missing data,
+handled via an EM algorithm that jointly imputes missing values and
+estimates the Bayesian network, and the selection of the
+$\ell_1$-regularization parameter in NOTEARS, for which we introduce a
+stability selection strategy. The resulting causal models outperform the
+reference chronology in terms of model fit for *ndhD*, while the
+reference remains competitive for *ndhB*; in both cases the retained
+causal effects yield concise chronological representations. Moreover, by
+combining causal reasoning with domain expertise, the framework enables
+the formulation of testable hypotheses and the design of targeted
+experimental interventions grounded in theoretical predictions.
