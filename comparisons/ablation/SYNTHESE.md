@@ -37,7 +37,7 @@ nœuds isolés dans le scoring, et un graphe NOTEARS/ndhD erroné.
 Sur les graphes eux-mêmes (indépendant des données), `agreement_ref` (part des
 paires ordonnées par la référence que le modèle ordonne pareil) **augmente dans 6
 cas, reste identique dans 5, ne baisse qu'une fois** ; la couverture (part des
-paires ordonnées) passe en moyenne de **0,65 à 0,42**.
+paires ordonnées) passe en moyenne de **0,65 à 0,45**.
 
 | dataset | méthode | arêtes 1→2 | couverture 1→2 | accord réf. 1→2 |
 |---|---|---|---|---|

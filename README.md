@@ -33,8 +33,10 @@ are addressed: the presence of missing data, handled via an EM algorithm
 that jointly imputes missing values and estimates the Bayesian network,
 and the selection of the $\ell_1$-regularization parameter in NOTEARS,
 for which we introduce a stability selection strategy. The resulting
-causal models consistently outperform reference chronologies in terms of
-both reliability and model fit. Moreover, by combining causal reasoning
-with domain expertise, the framework enables the formulation of testable
-hypotheses and the design of targeted experimental interventions
-grounded in theoretical predictions.
+causal models outperform the reference chronology in terms of model fit
+for , while the reference remains competitive for ; in both cases the
+retained causal effects yield concise chronological representations.
+Moreover, by combining causal reasoning with domain expertise, the
+framework enables the formulation of testable hypotheses and the design
+of targeted experimental interventions grounded in theoretical
+predictions.

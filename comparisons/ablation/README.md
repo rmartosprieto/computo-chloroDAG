@@ -68,6 +68,37 @@ Outputs: `results/ablation_metrics.csv`, `results/ablation_scores_imputed.csv`,
 `results/ablation_scores.csv`, `results/summary.md`. See `SYNTHESE.md` for the
 reading.
 
+## Reviewer-driven additions
+
+Two further scripts answer specific reviewer requests. Both are standard library
+only and read the committed CSVs; neither reruns causal discovery.
+
+- `run_bootstrap_scores.py` — bootstrap of the Bayesian scores (first report:
+  error bars / box or violin plots instead of single-value bars). Structures and
+  the imputed dataset are held fixed, the reads are resampled with replacement,
+  and every model is re-scored on each resample. Because the same resample scores
+  a model and the reference, the *paired* difference is what gets reported: the
+  raw score distributions are about 2.5x wider than their differences and overlap
+  heavily, so plotting them separately would understate the comparison. Outputs
+  `results/bootstrap_scores.csv` (one row per replicate, feeds the violins of
+  `@fig-scores`) and `results/bootstrap_scores_summary.csv` (intervals). Default
+  B = 500, about 50 s. **Scope**: sampling variability of the scores only; the
+  uncertainty of discovery and imputation is *not* propagated.
+
+- `run_tolerance.py` — sensitivity of Step 2 to a tolerance on the estimated
+  effects (second report: selecting on positivity alone "sounds a bit too
+  permissive"). The selection keeps the strongest incoming relation with effect
+  above tau, for a grid of tau that includes a data-driven value: the largest
+  absolute placebo effect of the gene, taken from
+  `Tables_Causal_Inference/Tables_Refutation_Estimates/*`. At tau = 0 the script
+  reproduces the 12 published chronologies exactly (checked by
+  `same_as_published`), which also validates the reimplementation of Step 2.
+  Output `results/tolerance_sensitivity.csv`, feeding `@tbl-tolerance`.
+  Result: at the placebo-derived tolerance 10 of the 12 chronologies are
+  unchanged; the only change is the removal of `ndhB_97016 -> ndhB_96439` from
+  the NOTEARS chronology of *ndhB* (effect 0.0012), in both the intron-free and
+  the intron-including variants.
+
 ## Caveats / findings
 
 - **Isolated nodes were dropped by the paper's original scoring.** The

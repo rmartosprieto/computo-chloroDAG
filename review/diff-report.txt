@@ -1,0 +1,40 @@
+baseline: baseline-2026-11-27.qmd
+blocks: original=261 current=273
+red spans generated: 76
+
+[CHANGED] Our main contribution in this paper is to provide a new framework for chronological ordering based on causal i
+[CHANGED] Early computational approaches to gene regulatory network (GRN) inference relied heavily on classical statisti
+[CHANGED] Another influential line of work exploits *tree-based ensemble methods*, most notably GENIE3, which decomposes
+[CHANGED] While static methods infer regulatory interactions from steady-state or aggregated expression measurements, ma
+[CHANGED] Our case study focuses on full-length transcriptome datasets describing the post-transcriptional maturation of
+[CHANGED] Our causal discovery framework relies on the standard *causal Markov condition* and *faithfulness* assumptions
+[CHANGED] The effect-based selection should therefore be understood as a *heuristic for interpretability* rather than as
+[CHANGED] In this section, we apply the full causal inference pipeline described earlier to the post-transcriptional mat
+[CHANGED] An important limitation of the datasets used to study gene regulation in *Arabidopsis thaliana* is the signifi
+[CHANGED] To handle the full dataset, our strategy consists of two successive stages: 1. *Initial imputation*, and 2. *G
+[CHANGED] 1. Obtain an initially completed dataset $D^{(0)}$. 2. Set $E_{\mathrm{prev}} \gets \varnothing$. 3. For $t=1,
+[CHANGED] ::: {#rem-Belief_Prop} The *Graphical model imputation* method described above converges rapidly in our experi
+[CHANGED] The first step in our pipeline is *Causal discovery*. The graphs in [@fig-CD_ndhB] and [@fig-CD_ndhD] represen
+[CHANGED] Having identified directed edges through causal discovery, we next quantify the causal effects associated with
+[CHANGED] The ACE quantifies how much the outcome $Y$ would change on average if we were to intervene and set the treatm
+[CHANGED] 4. **Filtering**. For the subsequent construction of causal chronologies, we retain candidate relations whose 
+[CHANGED] The final step in our pipeline is *Chronology representation*: we construct the _maximal causality paths_ base
+[CHANGED] Another complementary strategy is to perform a comparative analysis of the inferred networks across multiple m
+[INSERT ] To indicate how precisely these differences are determined by the available reads, [@fig-scores] reports boots
+[CHANGED] Bootstrap distributions of the score difference between each causal-chronology model and the reference chronol
+[INSERT ] ::: {#rem-bootstrap-scope} The resampling underlying [@fig-scores] treats the learned structures and the compl
+[INSERT ] Agreement with, or improvement over, the reference chronology is a statistical comparison between two models o
+[CHANGED] To conclude our case study, we assess the reliability of the proposed methodology from two complementary persp
+[CHANGED] c) the *placebo-treatment refuter*, which replaces the original treatment with a placebo treatment to examine 
+[CHANGED] [^number_relations]: In [@tbl-refutation_analysis], *n* refers to the number of DAG relations that have been s
+[CHANGED] Summary of refutation analyses across causal discovery methods. Each cell gives the median / maximum over the 
+[INSERT ] **Towards experimental validation.** The validation reported here is statistical (model fit, refutation and fa
+[CHANGED] The results are summarised in @tbl-ablation-step2. Pruning systematically reduces the graph (coverage drops on
+[INSERT ] ## Tolerance on the estimated effects (Step 2) {#sec-tolerance}
+[INSERT ] The effect-based selection of Step 2 retains, for each outcome, the strongest incoming relation among those wh
+[INSERT ] $$ \text{keep the strongest incoming relation among those with } \widehat{TE} > \tau , $$
+[INSERT ] for a range of tolerances $\tau$, the published chronologies corresponding to $\tau = 0$.
+[INSERT ] A natural data-driven value for $\tau$ is provided by the placebo refutation of [@sec-Robustness_EF]. Under th
+[INSERT ] The outcome is reported in @tbl-tolerance. The chronologies are almost entirely insensitive to this tolerance:
+[INSERT ] Two conclusions follow. The chronologies reported in this work are essentially unchanged under a noise-calibra
+[INSERT ] ```{python} #| label: tbl-tolerance #| echo: false #| tbl-cap: "Sensitivity of the chronologies to a tolerance

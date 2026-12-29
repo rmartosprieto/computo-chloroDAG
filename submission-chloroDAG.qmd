@@ -2,7 +2,7 @@
 
 Transcriptomic regulation in chloroplasts involves a cascade of maturation events—transcript initiation, processing, splicing, trimming, and decay—that unfold over time. Long‑read sequencing data now make it possible to observe these events in full transcripts, offering a unique opportunity to study their dependencies and to reconstruct their chronological and possibly causal relationships [@Long_Reads_GuilcherEtAl]. 
 
-Our main contribution in this paper is to provide a **new framework for chronological ordering based on causal inference** to order post‑transcriptional regulation events from long‑read sequencing data in *Arabidopsis thaliana*. In particular, we focus on the maturation of two chloroplast genes, *ndhB* and *ndhD*. These datasets provide rich ground for causal analysis: multiple post‑transcriptional events, block‑structured missing observations, and rare but biologically meaningful occurrences.
+Our main contribution in this paper is to provide a new framework for chronological ordering based on causal inference to order post‑transcriptional regulation events from long‑read sequencing data in *Arabidopsis thaliana*. In particular, we focus on the maturation of two chloroplast genes, *ndhB* and *ndhD*. These datasets provide rich ground for causal analysis: multiple post‑transcriptional events, block‑structured missing observations, and rare but biologically meaningful occurrences.
 
 The reference work of Guilcher *et al.* [@Long_Reads_GuilcherEtAl] proposed a chronological ordering based on a  deterministic principle: the more often a regulation event is observed alone, that is without others, the earlier it occured. We argue that this principle essentially assume that the sequence of regulation events is deterministic: a maturation event strictly depends on its predecessors: it is triggered by them and cannot occur otherwise. This does not align with the causal and probabilistic framework of Pearl, where rare events can still exert strong causal influence and probabilistically some events can still happen without their causal predecessors occurring. Consequently, our approach departs from frequency‑based ordering and instead builds on Bayesian networks and Pearl’s structural causal models.
 
@@ -17,13 +17,13 @@ We show that this causal‑chronology approach produces timelines that often dif
 
 ## Classical Methods for Gene Regulatory Network Inference  
 
-Early computational approaches to gene regulatory network (GRN) inference relied heavily on classical statistical and machine learning techniques designed to extract dependencies from large-scale gene expression data. A widely used family of methods is based on *information theory*, particularly mutual information (MI), which quantifies statistical dependencies between gene expression profiles. Algorithms such as **ARACNE** (Algorithm for the Reconstruction of Accurate Cellular Networks) apply MI combined with the data processing inequality to prune indirect associations, thereby yielding clearer networks [@Margolin2006]. Extensions like **CLR** (Context Likelihood of Relatedness) [@Faith2007] and **MRNET** [@Meyer2008_minet] further refine this principle by contextualizing MI scores or reducing redundancy among inferred interactions.  
+Early computational approaches to gene regulatory network (GRN) inference relied heavily on classical statistical and machine learning techniques designed to extract dependencies from large-scale gene expression data. A widely used family of methods is based on *information theory*, particularly mutual information (MI), which quantifies statistical dependencies between gene expression profiles. Algorithms such as ARACNE (Algorithm for the Reconstruction of Accurate Cellular Networks) apply MI combined with the data processing inequality to prune indirect associations, thereby yielding clearer networks [@Margolin2006]. Extensions like CLR (Context Likelihood of Relatedness) [@Faith2007] and MRNET [@Meyer2008_minet] further refine this principle by contextualizing MI scores or reducing redundancy among inferred interactions.  
 
-Another influential line of work exploits *tree-based ensemble methods*, most notably **GENIE3**, which decomposes the problem into regression tasks where each gene’s expression is predicted from all others using Random Forests or Extra-Trees [@HuynhThu2010]. GENIE3 and its variants consistently rank highly in community benchmarks such as DREAM challenges, and they established machine learning as a reference framework for GRN inference. Complementary classical models include **Bayesian networks** [@Friedman2000], which encode conditional dependencies in a probabilistic graphical framework, and **structural equation models** (SEMs) [@Pearl2009], which leverage linear relations between variables while enforcing acyclicity constraints. These methods laid the groundwork for later developments in causal discovery and deep learning. Unlike our framework, these classical approaches were primarily developed for network or dependency inference and do not explicitly use causal discovery to recover a chronological ordering of regulatory events.
+Another influential line of work exploits *tree-based ensemble methods*, most notably GENIE3, which decomposes the problem into regression tasks where each gene’s expression is predicted from all others using Random Forests or Extra-Trees [@HuynhThu2010]. GENIE3 and its variants consistently rank highly in community benchmarks such as DREAM challenges, and they established machine learning as a reference framework for GRN inference. Complementary classical models include Bayesian networks [@Friedman2000], which encode conditional dependencies in a probabilistic graphical framework, and structural equation models (SEMs) [@Pearl2009], which leverage linear relations between variables while enforcing acyclicity constraints. These methods laid the groundwork for later developments in causal discovery and deep learning. Unlike our framework, these classical approaches were primarily developed for network or dependency inference and do not explicitly use causal discovery to recover a chronological ordering of regulatory events.
 
 ## Temporal Data and Dynamic GRN Inference  
 
-While static methods infer regulatory interactions from steady-state or aggregated expression measurements, many biological processes unfold dynamically. To capture this temporal dimension, classical extensions of GRN inference integrate *time-series data*. For example, **dynGENIE3** extends the Random Forest-based GENIE3 by embedding regulatory effects in *ordinary differential equations* (ODEs), enabling simultaneous modeling of steady-state and temporal expression patterns [@HuynhThuGeurts2018]. Other approaches utilize *dynamic Bayesian networks* (DBNs) [@Murphy2002DBN], which explicitly model temporal dependencies and can infer time-lagged interactions. Techniques such as **SINCERITIES** [@PapiliGao2018SINCERITIES] infers directed and signed gene‐regulatory edges by regressing each gene’s expression on candidate regulators across time‐stamped single‐cell data, incorporating statistical distances (e.g. Kolmogorov–Smirnov) between distributions at successive time points to capture dynamics. More recently **GRNBoost2** [@Moerman2019GRNBoost2]  applies efficient gradient boosting regressors, where regulator–target interactions are ranked via feature importance in boosted decision trees.
+While static methods infer regulatory interactions from steady-state or aggregated expression measurements, many biological processes unfold dynamically. To capture this temporal dimension, classical extensions of GRN inference integrate *time-series data*. For example, dynGENIE3 extends the Random Forest-based GENIE3 by embedding regulatory effects in *ordinary differential equations* (ODEs), enabling simultaneous modeling of steady-state and temporal expression patterns [@HuynhThuGeurts2018]. Other approaches utilize *dynamic Bayesian networks* (DBNs) [@Murphy2002DBN], which explicitly model temporal dependencies and can infer time-lagged interactions. Techniques such as SINCERITIES [@PapiliGao2018SINCERITIES] infers directed and signed gene‐regulatory edges by regressing each gene’s expression on candidate regulators across time‐stamped single‐cell data, incorporating statistical distances (e.g. Kolmogorov–Smirnov) between distributions at successive time points to capture dynamics. More recently GRNBoost2 [@Moerman2019GRNBoost2]  applies efficient gradient boosting regressors, where regulator–target interactions are ranked via feature importance in boosted decision trees.
 
 These temporal frameworks are particularly relevant to the analysis of *full-length transcriptome datasets*, such as those generated by nanopore sequencing of plastid RNAs in *Arabidopsis thaliana* [@Guilcher2025]. In this setting, the order and co-occurrence of post-transcriptional maturation events are not merely static associations but dynamic processes unfolding over time.  This makes temporal GRN inference a crucial methodological bridge between raw sequencing data and interpretable models of chloroplast gene regulation.  
 
@@ -35,7 +35,7 @@ A central limitation of both static and temporal GRN inference methods is that t
 
 ## Dataset: Transcriptional Maturation Timelines in *Arabidopsis thaliana* {#sec-dataset}
 
-Our case study focuses on full-length transcriptome datasets describing the post-transcriptional maturation of two chloroplast genes in *Arabidopsis thaliana*, ***ndhB*** and ***ndhD*** [@Long_Reads_GuilcherEtAl]. Each dataset records for each sequencing read the presence or absence of specific maturation events, such as RNA editing or splicing, encoded as binary random variables ($1 =$ observed, $0 =$ not observed). Errors introduced by nanopore sequencing are treated as unobserved events and assigned the value $0$ during pre-processing. The *ndhB* dataset comprises 1 899 observations (or reads), of which only 117 are fully observed, and includes 12 distinct maturation events. Missing values are present in most reads and typically appear as contiguous blocks rather than isolated sites. In comparison, the *ndhD* dataset contains 7 752 observations with 930 fully observed, and involves 5 maturation events. Its missing values follow a similar block structure to those of *ndhB*. A glimpse of the untreated datasets is provided in [@tbl-glimpse_data].
+Our case study focuses on full-length transcriptome datasets describing the post-transcriptional maturation of two chloroplast genes in *Arabidopsis thaliana*, *ndhB* and *ndhD* [@Long_Reads_GuilcherEtAl]. Each dataset records for each sequencing read the presence or absence of specific maturation events, such as RNA editing or splicing, encoded as binary random variables ($1 =$ observed, $0 =$ not observed). Errors introduced by nanopore sequencing are treated as unobserved events and assigned the value $0$ during pre-processing. The *ndhB* dataset comprises 1 899 observations (or reads), of which only 117 are fully observed, and includes 12 distinct maturation events. Missing values are present in most reads and typically appear as contiguous blocks rather than isolated sites. In comparison, the *ndhD* dataset contains 7 752 observations with 930 fully observed, and involves 5 maturation events. Its missing values follow a similar block structure to those of *ndhB*. A glimpse of the untreated datasets is provided in [@tbl-glimpse_data].
 
 The distribution of missing values makes it impractical to restrict the joint analyses of all events to fully observed reads, as this would drastically reduce the sample size (to 117 for *ndhB* and 930 for *ndhD*).  
 Instead, imputation strategies are required to exploit the full dataset. Furthermore, the block-structured nature of missingness suggests systematic sequencing coverage gaps rather than random dropout, which must be considered when designing statistical models.
@@ -87,7 +87,7 @@ It is apparent that there is a close relationship between _chronology_ and _caus
 More specifically, a DAG induces a partial order on its nodes. Whenever there exists a directed path from $A$ to $B$, the DAG induces the precedence relation $A\prec B$. Acyclicity ensures that these precedence relations are consistent with a partial order (pairs of nodes that are not connected by a directed path need not be ordered by the DAG). A topological ordering provides a linear extension of this partial order, but such an ordering is not necessarily unique. Thus, although the underlying maturation events are assumed to admit a complete and sample-consistent temporal ordering, the DAG learned from observational data generally constrains only a subset of the corresponding precedence relations and therefore does not, in general, determine a unique complete chronology. To obtain a more concise and interpretable chronological representation from this partial ordering, causal discovery is complemented by a causal inference analysis (cf. [@sec-pipeline]).
 :::
 
-Our causal discovery framework relies on the standard **Causal Markov condition** and **Faithfulness** assumptions.
+Our causal discovery framework relies on the standard *causal Markov condition* and *faithfulness* assumptions.
 
 The Causal Markov condition states that each variable is conditionally independent of its non-descendants given its parents in the underlying causal DAG. Consequently, the conditional independencies encoded by the DAG are also reflected in the joint probability distribution of the observed variables. Conversely, the Faithfulness assumption states that all conditional independencies present in the observed distribution are implied by the graphical structure of the DAG. In particular, it rules out conditional independencies arising from parameter cancellations that are not entailed by the graph.
 
@@ -207,41 +207,52 @@ The causal discovery step and the subsequent causal inference step provide compl
 
 Moreover, although the DAG obtained in the causal discovery step provides valuable information about the relative ordering of the events, it may contain a complex network of directed interdependencies that is not sufficiently discriminative for the chronological representation targeted in our framework. In particular, several events may occur at the same topological level, meaning that the DAG does not impose a relative ordering between them. A large number of events concentrated at the same level therefore results in a broad set of events for which no chronological precedence is identified, limiting the interpretability of the resulting chronology (cf. [@rem-chron_causality]). The effect-based selection introduced in the second step addresses this limitation by retaining the most influential causal relationships and thereby producing a more concise chronological structure.
 
-The effect-based selection should therefore be understood as a **heuristic for interpretability** rather than as a supplementary causal-inference step: it does not add causal information beyond the graph of Step 1, it selects and ranks the relations already identified. We evaluate this heuristic explicitly in @sec-ablation-step2, where we compare the pruned chronology with the unpruned Step-1 graph.
+The effect-based selection should therefore be understood as a *heuristic for interpretability* rather than as a supplementary causal-inference step: it does not add causal information beyond the graph of Step 1, it selects and ranks the relations already identified. We evaluate this heuristic explicitly in @sec-ablation-step2, where we compare the pruned chronology with the unpruned Step-1 graph.
 
 # Inferring Causal Maturation Timelines in Arabidopsis thaliana via Bayesian Gene‑Regulation Models {#sec-chloro}
 
-In this section, we apply the full causal inference pipeline described earlier to the post-transcriptional maturation of two chloroplast genes in *Arabidopsis thaliana*: ***ndhB*** and ***ndhD***. These genes provide an ideal testing ground for our methodology: they involve multiple sequential maturation events—such as splicing and editing—captured in binary form from full-length transcriptomic nanopore reads, and exhibit block-structured missing data. Our goal is to infer robust and interpretable causal chronologies of these events, going beyond mere co-occurrence or frequency-based assumptions. Starting from imputed datasets, we learn causal structures using HC, PC, LiNGAM, and NOTEARS, estimate causal effects using do-calculus, and construct timeline DAGs that reflect high-impact, directed causal relationships between maturation events. The NOTEARS algorithm was adapted via a two-level stability selection strategy to enhance robustness in the discovery of causal structures; see Appendix @sec-notears for details.
+In this section, we apply the full causal inference pipeline described earlier to the post-transcriptional maturation of two chloroplast genes in *Arabidopsis thaliana*: *ndhB* and *ndhD*. These genes provide an ideal testing ground for our methodology: they involve multiple sequential maturation events—such as splicing and editing—captured in binary form from full-length transcriptomic nanopore reads, and exhibit block-structured missing data. Our goal is to infer robust and interpretable causal chronologies of these events, going beyond mere co-occurrence or frequency-based assumptions. Starting from imputed datasets, we learn causal structures using HC, PC, LiNGAM, and NOTEARS, estimate causal effects using do-calculus, and construct timeline DAGs that reflect high-impact, directed causal relationships between maturation events. The NOTEARS algorithm was adapted via a two-level stability selection strategy to enhance robustness in the discovery of causal structures; see Appendix @sec-notears for details.
 
 ## Imputation through Bayesian network discovery {#sec-imputation}
 
-An important limitation of the datasets used to study gene regulation in *Arabidopsis thaliana* is the significant presence of missing values. The distribution of these missing entries makes it impractical to restrict the dataset to fully observed rows, as this would drastically reduce the number of usable observations. This issue also affects the first step of our pipeline--***Causal discovery***--. As a result, we must perform imputation jointly with the learning of the corresponding Bayesian network.
+An important limitation of the datasets used to study gene regulation in *Arabidopsis thaliana* is the significant presence of missing values. The distribution of these missing entries makes it impractical to restrict the dataset to fully observed rows, as this would drastically reduce the number of usable observations. Missing values also affect the first step of our pipeline--*Causal discovery*--, and therefore require an imputation procedure prior to and jointly with the learning of the corresponding Bayesian network.
 
-To handle the full dataset, our strategy for missing data involves two stages of imputation: 1. ***Initial imputation***, and 2. ***Graphical model imputation***. Implementation details and configuration settings are available in a [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
+To handle the full dataset, our strategy consists of two successive stages: 1. *Initial imputation*, and 2. *Graphical model imputation*. Implementation details and configuration settings are available in the [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
 
-1. __Initial imputation__. First, we perform a preliminary imputaton of missing values in order to have a complete dataset as a starting point for learning the Bayesian Network (via the selected causal discovery algorithm). Technically, the initial imputation is carried out using the `IterativeImputer` class from the `scikit-learn` Python library (cf. [@scikit-learnLibrary]). This method models each feature with missing values as a function of other features, using those estimates for imputation in a round-robin fashion. At each step, one feature (i.e. column) is treated as the target and the others as predictors.
+1. __Initial imputation__. We first obtain a completed dataset using the `IterativeImputer` class from the `scikit-learn` Python library (cf. [@scikit-learnLibrary]), with logistic regression as the estimator and a maximum of 10 imputation iterations. This method models each feature with missing values as a function of other features, using the corresponding estimates to impute missing entries in a round-robin fashion. At each iteration, one feature (i.e. column) is treated as the target, while the remaining features serve as predictors. The resulting completed dataset is used as the starting point for learning the Bayesian Network through the selected causal discovery algorithm.
 
-2. __Graphical model imputation__. Next, we apply an _Expectation-Maximization_ (EM) algorithm to jointly refine the imputed values and the Bayesian Network. The EM algorithm alternates between two steps:
+2. __Graphical model imputation__. Following the initial imputation, we iteratively update the missing entries and relearn the associated Bayesian network through a procedure inspired by the Expectation-Maximization (EM) algorithm. At each iteration, the selected causal discovery algorithm (Hill Climbing, PC, LiNGAM, or NOTEARS) is applied to the current completed dataset to estimate the DAG structure. The parameters of the resulting network are subsequently estimated using a Bayesian estimator with the K2 prior. The resulting Bayesian network is then used to update the originally missing entries, as follows.
 
-    - **E-step (Expectation):** Missing values are imputed using the current Bayesian Network. For each missing value:
-        - The parents of the variable in the current DAG are identified.
-        - The corresponding Conditional Probability Distribution (CPD) is used to compute the most likely value for the missing entry, given its parents' values.
-        - The dataset is updated by replacing the missing value with this most probable estimate.
+    - **Imputation step (E-step).** Given the current Bayesian network, the missing entries are updated using the corresponding conditional probability distributions (CPDs). For each variable containing missing entries, we retrieve its CPD and marginalize it over its parent variables, when present, to obtain a score for each of the two possible states of the variable. The missing entry is assigned the state with the highest score, yielding an updated completed dataset. In the case of a tie, a state is selected at random. Variables that do not appear in the learned network are left unchanged. This updating procedure is applied only to the positions that were originally missing in the dataset.
 
-    - **M-step (Maximization):** A new Bayesian Network is learned from the updated dataset using the selected causal discovery algorithm (HC, PC, LiNGAM, or NOTEARS). This includes:
-        - Re-learning the DAG structure from the completed data.
-        - Re-estimating the CPDs.
+    - **Network update step (M-step).** The selected causal discovery algorithm is applied to the updated completed dataset to relearn the DAG structure. The conditional probability distributions associated with the resulting network are then re-estimated.
 
-These steps are repeated iteratively until convergence, defined as the point where the proportion of changed directed edges between iterations falls below 1%.
+These steps are iterated until structural convergence is reached or the maximum number of iterations is attained. Structural convergence is assessed by comparing the edge lists of two successive learned DAGs. In our implementation, the procedure stops when the proportion of discrepancies between the two edge lists falls below a threshold of 1%.
+
+The procedure is summarized as the following algorithm.
+
+**Iterative graphical-model-based imputation**
+
+**Input:** Incomplete dataset $D$, missing positions $\mathcal{M}$ of the original dataset, discovery algorithm $\mathcal{C}$, threshold $\varepsilon=0.01$, maximum number of iterations $T$.
+
+1. Obtain an initially completed dataset $D^{(0)}$.
+2. Set $E_{\mathrm{prev}} \gets \varnothing$.
+3. For $t=1,\ldots,T$:
+   - **Network learning:** Learn DAG $G^{(t)}$, with edge list $E^{(t)}$, from $D^{(t-1)}$ using $\mathcal{C}$.
+   - **Parameter estimation:** Estimate the CPDs of $G^{(t)}$
+     using the Bayesian estimator with the K2 prior.
+   - **Imputation:** Update each originally missing entry $m\in \mathcal{M}$ using the marginalized CPD of its variable, assigning the state with the highest score and selecting randomly in case of a tie. This yields $D^{(t)}$.
+   - **Convergence check:** If $t>1$ and the proportion of discrepancies between $E^{(t)}$ and $E_{\mathrm{prev}}$ is below $\varepsilon$, stop.
+   - Set $E_{\mathrm{prev}}\gets E^{(t)}$.
+4. **Output:** Completed dataset $D^{(t)}$, DAG $G^{(t)}$,
+   and the corresponding Bayesian network.
 
 ::: {#rem-init_imp}
-Numerical experiments with our gene regulation datasets have shown that the choice of initial imputation method does not significantly affect the resulting graphical model. For example, a simple _mode_ imputation yields the same final network.
+Numerical experiments with our gene regulation datasets have shown that the choice of initial imputation method does not significantly affect the resulting graphical structure. For example, a simple _mode_ imputation yields the same final network.
 :::
 
 ::: {#rem-Belief_Prop}
-The ***Graphical model imputation*** method described above converges rapidly. In fact, in our experiments, the network stabilizes by the second iteration. One possible explanation for this efficiency lies in the way missing values are updated: when a variable with missing data is identified, the marginal probabilities required for its update are computed using the values obtained from the initial imputation. That is, even if some parent variables also had missing values originally, they are treated as observed, based on the initial imputation.
-
-A more principled approach would involve applying a *Belief Propagation* algorithm (cf. [@IntelligentSystemsBook_Pearl], [@LoopyBP]) in step (iv.c) to account for the uncertainty in the imputed parent values. However, our experiments indicate that this variant is significantly slower and does not lead to any substantial refinement of the resulting Bayesian network. In practice, the final graph is effectively the same as the one obtained directly from the initial imputation, without applying any further iterative refinement steps. One potential reason for this behavior is that the *Belief Propagation*-based version of the imputation process imposes, by construction, rigid structural constraints on the DAG, which in turn limits the ability of the EM algorithm to refine the network structure.
+The *Graphical model imputation* method described above converges rapidly in our experiments, with the network stabilizing by the second iteration. The imputation procedure relies on the marginalization of the local CPDs over their parent variables, rather than on the propagation of the uncertainty associated with the parent variables through the entire Bayesian network. A more principled alternative could involve probabilistic inference over the full network, for instance using a *Belief Propagation* algorithm (cf. [@IntelligentSystemsBook_Pearl], [@LoopyBP]) in order to account for the uncertainty associated with the missing entries and their dependencies. However, our preliminary experiments with this alternative indicate that it is computationally more demanding and does not lead to substantial refinement of the resulting graphical structure. For the datasets considered here, the final graph is effectively the same as that obtained from the initial imputation, without further iterative refinement. One potential reason for this behavior is that the *Belief Propagation*-based version of the imputation process imposes, by construction, rigid structural constraints on the DAG, which in turn limits the ability of the EM algorithm to refine the network structure.
 :::
 
 In our case study, we focus on datasets that describe the genetic regulation of the *ndhB* and *ndhD* genes located in the chloroplast of *Arabidopsis thaliana*. We provide a brief description of the datasets used and the distribution of missing (`nan`) values.
@@ -270,7 +281,7 @@ In this section, we detail the implementation of our probabilistic approach appl
 
 ### Causal Discovery {#sec-causal_discovery}
 
-The first step in our pipeline is ***Causal discovery***. The graphs in [@fig-CD_ndhB] and [@fig-CD_ndhD] represent the discovered DAGs from the working datasets (i.e. after the imputation process described in [@sec-imputation]), obtained using the HC, PC, LiNGAM, and NOTEARS algorithms. The HC and PC algorithms are implemented via the `pgmpy` Python package (cf. [@pgmpyLibrary]), while LiNGAM is implemented using the `causal-learn` package (cf. [@CausalLearnLibrary]). Implementation details and configuration settings are available at our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
+The first step in our pipeline is *Causal discovery*. The graphs in [@fig-CD_ndhB] and [@fig-CD_ndhD] represent the discovered DAGs from the working datasets (i.e. after the imputation process described in [@sec-imputation]), obtained using the HC, PC, LiNGAM, and NOTEARS algorithms. The HC and PC algorithms are implemented via the `pgmpy` Python package (cf. [@pgmpyLibrary]), while LiNGAM is implemented using the `causal-learn` package (cf. [@CausalLearnLibrary]). Implementation details and configuration settings are available at our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
 
 ::: {#fig-CD_ndhB fig-pos="H" layout="[[1,-0.3,1], [1,-0.3,1]]"}
 
@@ -300,9 +311,9 @@ Causal Discovery for _ndhD_
 
 ### Causal Inference Analysis {#sec-quant_CausalEffects}
 
-Having identified directed edges through causal discovery, we next quantify the causal effects associated with these candidate causal relations. To this end, we apply **interventional reasoning** using the `DoWhy` Python library [@dowhy], which enables us to estimate the **Average Causal Effect (ACE)** of one event on another. 
+Having identified directed edges through causal discovery, we next quantify the causal effects associated with these candidate causal relations. To this end, we apply interventional reasoning using the `DoWhy` Python library [@dowhy], which provides a framework for identifying and estimating causal effects from observational data based on the assumed causal graph. In particular, it enables us to estimate the *Average Causal Effect* (ACE) of one event on another. 
 
-The **ACE** quantifies how much the outcome $Y$ would change on average if we were to intervene and set the treatment variable $X$ to 1 versus 0. Formally, it is defined as
+The ACE quantifies how much the outcome $Y$ would change on average if we were to intervene and set the treatment variable $X$ to 1 versus 0. Formally, it is defined as
 
 $$
 \text{ACE} := \mathbb{E}[Y \mid \text{do}(X=1)] - \mathbb{E}[Y \mid \text{do}(X=0)].
@@ -312,19 +323,27 @@ In situations where a mediator lies along the causal path from $X$ to $Y$, we in
 
 To carry out this analysis, we follow a structured four-step process for each DAG learned from the data:
 
-1. **Model creation**. For each pair of events $(A, B)$ connected by a directed edge $A \rightarrow B$, we construct a `CausalModel` in `DoWhy`, designating $A$ as the treatment and $B$ as the outcome.
+1. **Model Creation**. For each learned DAG, we consider every ordered pair of distinct variables $(X,Y)$ for which a directed path from $X$ to $Y$ exists. We then construct a `CausalModel` in `DoWhy`, specifying $X$ as the treatment, $Y$ as the outcome, the completed observational dataset as input, and the learned DAG as the underlying causal structure.
 
-2. **Identification**. Using the structure of the DAG, `DoWhy` checks whether the causal effect is identifiable from observational data. This step relies on graphical criteria such as the **backdoor** and **frontdoor** conditions derived from do-calculus.
+2. **Effect Identification**. For each pair $(X,Y)$, we identify three causal estimands: the Total Effect (TE), the Natural Direct Effect (NDE), and the Natural Indirect Effect (NIE). The TE corresponds to the Average Causal Effect (ACE), defined above. The TE is identified using the default identification procedure provided by `DoWhy`, from which we retrieve the corresponding backdoor[^backdoor_criterion] adjustment variables. These variables account for the observed confounding paths between treatment and outcome. In addition, we request the nonparametric NDE and NIE estimands to characterize the direct and indirect components of the causal effect when mediating variables are present.
 
-3. **Estimation**. If the effect is identifiable, we estimate the ACE using statistical techniques such as linear regression or matching. When mediators are detected, the estimation is refined to isolate the NDE.
+[^backdoor_criterion]: The backdoor criterion provides a graphical condition for identifying the causal effect of a treatment on an outcome through adjustment for observed variables. Specifically, an adjustment set must block all non-causal paths between the treatment and the outcome without introducing additional bias. In our framework, the corresponding adjustment variables are automatically identified from the learned DAG by `DoWhy` and subsequently used in the estimation of the TE through linear regression. This allows us to account for the confounding paths represented in the learned causal structure.
 
-4. **Filtering**. Finally, we retain candidate causal relations for which the estimated effect is strictly positive (cf. [@def-CausalEffect]). When an NDE is used, this value is reported instead. The resulting retained relations and their corresponding effect estimates are recorded in our summary tables under the label _Estimated Effect_.
+3. **Effect Estimation**. The TE is estimated using the `backdoor.linear_regression` estimator in `DoWhy`, with the ACE as the target quantity. Since both treatment and outcome variables are binary, the estimated effect represents a difference in the probability of the outcome under the two treatment interventions[^check_estimates]. The NDE and NIE are estimated using the `mediation.two_stage_regression` estimator, with linear regression models in both stages. These estimates allow us to characterize the direct and indirect contributions to the total causal effect. We also compute their respective proportions relative to the TE whenever the corresponding estimates are available.
 
-Full estimation details are provided in the appendix [@sec-causal_inference_results], specifically in the _Causal relations figures_ ([@fig-CR_ndhB] and [@fig-CR_ndhD]), which present the most relevant causal relationships inferred from each of the previously obtained graphs together with the corresponding _Estimated Effect_ value. We refer to the available material at our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git) for further precisions.
+[^check_estimates]: As a consistency check, if the regression-based estimate falls outside the theoretically admissible interval $[-1,1]$, we replace it with an estimate obtained through Bayesian network inference using the previously identified backdoor adjustment set.
+
+4. **Filtering**. For the subsequent construction of causal chronologies, we retain candidate relations whose estimated TE is strictly positive (cf. [@def-CausalEffect]). When an NDE is used, this value is reported instead. The retained relations and their corresponding effect estimates are recorded in the summary tables under the label _Estimated Effect_. Selecting on positivity alone is a permissive criterion; [@sec-tolerance] shows that replacing it by a tolerance calibrated on the placebo refutation leaves the chronologies essentially unchanged.
+
+<!-- 5. **Refutation analysis**. Finally, we assess the robustness of the estimated TE by applying three refutation procedures provided by `DoWhy`: the _data-subset_ refuter, the _random-common-cause_ refuter, and the _placebo-treatment_ refuter. These procedures examine the sensitivity of the estimated effect to changes in the data and to the introduction of alternative variables or treatments. -->
+
+Full estimation details are provided in the appendix [@sec-causal_inference_results], specifically in the _Causal relations figures_ ([@fig-CR_ndhB] and [@fig-CR_ndhD]), which present the most relevant causal relationships inferred from each learned graph together with the corresponding estimated effects[^robustness_EF]. Further implementation details and configuration settings are available in our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
+
+[^robustness_EF]: The robustness of the estimated total effects is subsequently assessed through dedicated refutation analyses, as described in [@sec-Robustness_EF].
 
 ### Chronology Representation
 
-The final step in our pipeline is ***Chronology representation***: we construct the _maximal causality paths_ based on the previous analysis. Among the causal relationships for which an effect has been estimated, we retain only those with the highest impact, in accordance with the topological order of the discovered DAG. The construction of the causal-chronology DAG is carried out in several steps.
+The final step in our pipeline is *Chronology representation*: we construct the _maximal causality paths_ based on the previous analysis. Among the causal relationships for which an effect has been estimated, we retain only those with the highest impact, in accordance with the topological order of the discovered DAG. The construction of the causal-chronology DAG is carried out in several steps.
 
 i. We sort the rows of the causal inference tables in descending order of _Estimated Effect_.
 
@@ -378,7 +397,7 @@ These results naturally raise the question: *which model should be selected for 
 
 One approach is to validate each model against both the data and existing expert knowledge. Details of this validation process — including assessments of the causal estimators and the inferred DAG structures — are provided in [@sec-Reliability].
 
-Another complementary strategy is to perform a comparative analysis of the inferred networks across multiple models, aiming to identify **consistently recovered edges**. This consensus-based approach highlights stable relationships—whether directed or undirected—that appear robust to modeling choices. These consensus edges, combined with expert knowledge, can then be used to define a **whitelist** of trusted connections, guiding the construction of a more accurate and interpretable regulatory network.
+Another complementary strategy is to perform a comparative analysis of the inferred networks across multiple models, aiming to identify *consistently recovered edges*. This consensus-based approach highlights stable relationships—whether directed or undirected—that appear robust to modeling choices. These consensus edges, combined with expert knowledge, can then be used to define a *whitelist* of trusted connections, guiding the construction of a more accurate and interpretable regulatory network.
 
 For example, the cross-analysis of the causal models for *ndhB* ([@fig-Chron_ndhB]) yields the sets of consistently recovered directed and undirected edges represented in [@fig-cross_analysis_ndhB] as a multigraph.
 
@@ -726,7 +745,9 @@ To conduct the comparison, we evaluated both sets of models (causal-chronology v
 
 First, for each model we constructed a `DiscreteBayesianNetwork` using the `pgmpy` library ([@pgmpyLibrary]), and estimated its Conditional Probability Distributions via a `BayesianEstimator`. We then computed `structure_score` (BIC) and `log_likelihood_score` on both the reference and causal-chronology networks. Implementation details and configuration settings are available in our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
 
-The results, compiled in the charts of [@fig-scores], are obtained by scoring every model on the same set of maturation events for each gene, namely all the events of the gene, including those left isolated by a given chronology. This guarantees that the comparison is not affected by the number of modelled variables (cf. @rem-scoring). For *ndhD*, all four causal-chronology models dominate the reference model in both BIC and log-likelihood. For *ndhB*, the reference chronology obtains the best score and all four causal models underperform it. Performance differences are also observed across causal discovery algorithms, reflecting their different structural assumptions rather than the existence of a single best method.
+The results, compiled in [@fig-scores], are obtained by scoring every model on the same set of maturation events for each gene, namely all the events of the gene, including those left isolated by a given chronology. This guarantees that the comparison is not affected by the number of modelled variables (cf. @rem-scoring). For *ndhD*, all four causal-chronology models dominate the reference model in both BIC and log-likelihood. For *ndhB*, the reference chronology obtains the best score and all four causal models underperform it. Performance differences are also observed across causal discovery algorithms, reflecting their different structural assumptions rather than the existence of a single best method.
+
+To indicate how precisely these differences are determined by the available reads, [@fig-scores] reports bootstrap distributions rather than single values: the reads are resampled with replacement (500 resamples) and every model is re-scored on each resample, the structures and the imputed dataset being held fixed. Because the same resample is used for a model and for the reference, we display the *paired* difference between their scores, which is the quantity the comparison is about; the distributions of the raw scores are much wider than their differences and largely overlap, so that plotting them separately would understate how systematic the comparison is. Both conclusions are stable across resamples: for *ndhD* each causal-chronology model scores above the reference on every one of the 500 resamples, and for *ndhB* each of them scores below it on every resample. This resampling quantifies the sampling variability of the scores only; it does not propagate the uncertainty of the causal discovery step nor that of the imputation, since both are held fixed (cf. @rem-bootstrap-scope).
 
 ::: {#rem-scoring}
 The Bayesian scores (BIC and log-likelihood) compare probabilistic models defined on the same variables. The chronology obtained by a given method may leave some maturation events isolated; these events must nevertheless be included as variables when scoring. Otherwise, models are compared on different variable sets and the one with fewer variables is mechanically favoured. All scores reported here are therefore computed on the full set of events of the gene under study. Scores computed on a restricted variable set are not comparable; in particular, an earlier version of these scores omitted isolated events, which artificially improved the apparent fit of some causal models and changed the ranking for *ndhB*.
@@ -736,7 +757,7 @@ The Bayesian scores (BIC and log-likelihood) compare probabilistic models define
 
 ```{python}
 #| label: chart-BIC_scores_ndhB
-#| fig-cap: BIC scores for *ndhB*
+#| fig-cap: BIC differences for *ndhB*
 #| echo: false
 
 import pandas as pd
@@ -744,216 +765,422 @@ import matplotlib.pyplot as plt
 import matplotlib.cm as cm
 import matplotlib.colors as mcolors
 
+METHOD_ORDER = ["HC", "PC", "LiNGAM", "NOTEARS"]
+_draws = pd.read_csv("comparisons/ablation/results/bootstrap_scores.csv")
 
-# Plot BIC scores
-# Load data
-bic = pd.read_csv("Tables_Scoring/BIC_scoring_summary_ndhB.csv", sep=";", index_col=0)
 
-# Recover the model names from the DataFrame and sort them by Score
-reference_score = pd.DataFrame({
-    "Causal model": ["Reference"],
-    "Scores": bic.iloc[0,0]
-})
-bic = pd.concat([bic, reference_score], ignore_index=True)
-bic_sorted = bic.sort_values(by="Scores", ascending=False)
-bic_scores_sorted = bic_sorted["Scores"].values
-causal_models_sorted = bic_sorted["Causal model"].values
+def plot_bootstrap(dataset, column, ylabel):
+    """Violin plot of the bootstrap distribution of a paired score difference."""
+    sub = _draws[(_draws["dataset"] == dataset) & (_draws["model"] != "Reference")]
+    data = [sub.loc[sub["model"] == m, column].values for m in METHOD_ORDER]
+    medians = [float(pd.Series(d).median()) for d in data]
 
-# Define the color map for the bars (from matplotlib)
-norm_color = mcolors.Normalize(vmin=min(bic_scores_sorted), vmax=max(bic_scores_sorted))
-colormap = cm.cividis
-colors = [colormap(norm_color(value)) for value in bic_scores_sorted]
-# Define the color map for the bars (starting from a given color)
-# base_color_hex = "#0ABE8B"
-# base_rgb = mcolors.to_rgb(base_color_hex)
-# colors = [(base_rgb[0], base_rgb[1], base_rgb[2], 0.3 + (1 - 0.3) * norm_color(value)) for value in bic_scores_sorted]
+    norm_color = mcolors.Normalize(vmin=min(medians), vmax=max(medians))
+    colormap = cm.cividis
+    colors = [colormap(norm_color(value)) for value in medians]
 
-# Plot
-fig_BIC, ax_BIC = plt.subplots(figsize=(14, 8))
-bars_BIC = ax_BIC.bar(causal_models_sorted, bic_sorted["Scores"], color=colors)
+    fig, ax = plt.subplots(figsize=(14, 8))
+    parts = ax.violinplot(data, positions=range(len(METHOD_ORDER)),
+                          showmedians=True, widths=0.8)
+    for body, color in zip(parts["bodies"], colors):
+        body.set_facecolor(color)
+        body.set_edgecolor("black")
+        body.set_alpha(0.85)
+    for key in ("cbars", "cmins", "cmaxes", "cmedians"):
+        if key in parts:
+            parts[key].set_edgecolor("black")
+    ax.axhline(0.0, color="firebrick", linestyle="--", linewidth=2)
 
-# ax_BIC.set_title("Bayesian Information Criterion (higher is better)", fontsize=35)
-ax_BIC.set_ylabel("BIC score", fontsize=35)
-# ax_BIC.set_xlabel("Causal Model", fontsize=35)
-ax_BIC.set_xticks(range(len(causal_models_sorted)))
-ax_BIC.set_xticklabels(causal_models_sorted)
-ax_BIC.tick_params(axis='both', labelsize=28)
+    ax.set_ylabel(ylabel, fontsize=32)
+    ax.set_xticks(range(len(METHOD_ORDER)))
+    ax.set_xticklabels(METHOD_ORDER)
+    ax.tick_params(axis="both", labelsize=28)
+    plt.tight_layout()
 
-plt.tight_layout()
-# plt.show()
-# plt.savefig('Charts Scores/ndhB_BIC_scores.png')
+
+plot_bootstrap("ndhB", "delta_BIC", "BIC $-$ reference BIC")
 ```
 
 ```{python}
 #| label: chart-logl_scores_ndhB
-#| fig-cap: Log-likelihood scores for *ndhB*
+#| fig-cap: Log-Likelihood differences for *ndhB*
 #| echo: false
 
-import pandas as pd
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-import matplotlib.colors as mcolors
-
-
-# Plot Log-Likelihood scores
-# Load data
-logl = pd.read_csv("Tables_Scoring/LogL_scoring_summary_ndhB.csv", sep=";", index_col=0)
-
-# Recover the model names from the DataFrame and sort them by Score
-reference_score = pd.DataFrame({
-    "Causal model": ["Reference"],
-    "Scores": logl.iloc[0,0]
-})
-logl = pd.concat([logl, reference_score], ignore_index=True)
-logl_sorted = logl.sort_values(by="Scores", ascending=False)
-logl_scores_sorted = logl_sorted["Scores"].values
-causal_models_sorted = logl_sorted["Causal model"].values
-
-# Define the color map for the bars (from matplotlib)
-norm_color = mcolors.Normalize(vmin=min(logl_scores_sorted), vmax=max(logl_scores_sorted))
-colormap = cm.cividis
-colors = [colormap(norm_color(value)) for value in logl_scores_sorted]
-# Define the color map for the bars (starting from a given color)
-# base_color_hex = "#0ABE8B"
-# base_rgb = mcolors.to_rgb(base_color_hex)
-# colors = [(base_rgb[0], base_rgb[1], base_rgb[2], 0.3 + (1 - 0.3) * norm_color(value)) for value in logl_scores_sorted]
-
-# Plot
-fig_logl, ax_logl = plt.subplots(figsize=(14, 8))
-ax_logls_logl = ax_logl.bar(causal_models_sorted, logl_sorted["Scores"], color=colors)
-
-# ax_logl.set_title("Log-likelihood scores (higher is better)", fontsize=35)
-ax_logl.set_ylabel("Log-likelihood", fontsize=35)
-# ax_logl.set_xlabel("Causal Model", fontsize=35)
-ax_logl.set_xticks(range(len(causal_models_sorted)))
-ax_logl.set_xticklabels(causal_models_sorted)
-ax_logl.tick_params(axis='both', labelsize=28)
-
-plt.tight_layout()
-# plt.show()
-# plt.savefig('Charts Scores/ndhB_logl_scores.png')
+plot_bootstrap("ndhB", "delta_logL", "logL $-$ reference logL")
 ```
 
 ```{python}
 #| label: chart-BIC_scores_ndhD
-#| fig-cap: BIC scores for *ndhD*
+#| fig-cap: BIC differences for *ndhD*
 #| echo: false
 
-import pandas as pd
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-import matplotlib.colors as mcolors
-
-
-# Plot BIC scores
-# Load data
-bic = pd.read_csv("Tables_Scoring/BIC_scoring_summary_ndhD.csv", sep=";", index_col=0)
-
-# Recover the model names from the DataFrame and sort them by Score
-reference_score = pd.DataFrame({
-    "Causal model": ["Reference"],
-    "Scores": bic.iloc[0,0]
-})
-bic = pd.concat([bic, reference_score], ignore_index=True)
-bic_sorted = bic.sort_values(by="Scores", ascending=False)
-bic_scores_sorted = bic_sorted["Scores"].values
-causal_models_sorted = bic_sorted["Causal model"].values
-
-# Define the color map for the bars (from matplotlib)
-norm_color = mcolors.Normalize(vmin=min(bic_scores_sorted), vmax=max(bic_scores_sorted))
-colormap = cm.cividis
-colors = [colormap(norm_color(value)) for value in bic_scores_sorted]
-# Define the color map for the bars (starting from a given color)
-# base_color_hex = "#0ABE8B"
-# base_rgb = mcolors.to_rgb(base_color_hex)
-# colors = [(base_rgb[0], base_rgb[1], base_rgb[2], 0.3 + (1 - 0.3) * norm_color(value)) for value in bic_scores_sorted]
-
-# Plot
-fig_BIC, ax_BIC = plt.subplots(figsize=(14, 8))
-bars_BIC = ax_BIC.bar(causal_models_sorted, bic_sorted["Scores"], color=colors)
-
-# ax_BIC.set_title("Bayesian Information Criterion (higher is better)", fontsize=35)
-ax_BIC.set_ylabel("BIC score", fontsize=35)
-# ax_BIC.set_xlabel("Causal Model", fontsize=35)
-ax_BIC.set_xticks(range(len(causal_models_sorted)))
-ax_BIC.set_xticklabels(causal_models_sorted)
-ax_BIC.tick_params(axis='both', labelsize=28)
-
-plt.tight_layout()
-# plt.show()
-# plt.savefig('Charts Scores/ndhD_BIC_scores.png')
+plot_bootstrap("ndhD", "delta_BIC", "BIC $-$ reference BIC")
 ```
 
 ```{python}
 #| label: chart-logl_scores_ndhD
-#| fig-cap: Log-likelihood scores for *ndhD*
+#| fig-cap: Log-Likelihood differences for *ndhD*
 #| echo: false
 
-import pandas as pd
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-import matplotlib.colors as mcolors
-
-
-# Plot Log-Likelihood scores
-# Load data
-logl = pd.read_csv("Tables_Scoring/LogL_scoring_summary_ndhD.csv", sep=";", index_col=0)
-
-# Recover the model names from the DataFrame and sort them by Score
-reference_score = pd.DataFrame({
-    "Causal model": ["Reference"],
-    "Scores": logl.iloc[0,0]
-})
-logl = pd.concat([logl, reference_score], ignore_index=True)
-logl_sorted = logl.sort_values(by="Scores", ascending=False)
-logl_scores_sorted = logl_sorted["Scores"].values
-causal_models_sorted = logl_sorted["Causal model"].values
-
-# Define the color map for the bars (from matplotlib)
-norm_color = mcolors.Normalize(vmin=min(logl_scores_sorted), vmax=max(logl_scores_sorted))
-colormap = cm.cividis
-colors = [colormap(norm_color(value)) for value in logl_scores_sorted]
-# Define the color map for the bars (starting from a given color)
-# base_color_hex = "#0ABE8B"
-# base_rgb = mcolors.to_rgb(base_color_hex)
-# colors = [(base_rgb[0], base_rgb[1], base_rgb[2], 0.3 + (1 - 0.3) * norm_color(value)) for value in logl_scores_sorted]
-
-# Plot
-fig_logl, ax_logl = plt.subplots(figsize=(14, 8))
-ax_logls_logl = ax_logl.bar(causal_models_sorted, logl_sorted["Scores"], color=colors)
-
-# ax_logl.set_title("Log-likelihood scores (higher is better)", fontsize=35)
-ax_logl.set_ylabel("Log-likelihood", fontsize=35)
-# ax_logl.set_xlabel("Causal Model", fontsize=35)
-ax_logl.set_xticks(range(len(causal_models_sorted)))
-ax_logl.set_xticklabels(causal_models_sorted)
-ax_logl.tick_params(axis='both', labelsize=28)
-
-plt.tight_layout()
-# plt.show()
-# plt.savefig('Charts Scores/ndhD_logl_scores.png')
+plot_bootstrap("ndhD", "delta_logL", "logL $-$ reference logL")
 ```
 
-Bar plots of standard metrics for causal-chronology models and reference models: *higher is better*. Note that the scores (y-axes) are *negative values*.
+Bootstrap distributions of the score difference between each causal-chronology model and the reference chronology, over 500 resamples of the reads (structures and imputed dataset held fixed). Each violin shows the distribution of $\text{score}(\text{model}) - \text{score}(\text{reference})$ on the same resample; the horizontal line marks equality with the reference, so a violin entirely above it indicates a model that fits better on every resample. *Higher is better*.
+:::
+
+::: {#rem-bootstrap-scope}
+The resampling underlying [@fig-scores] treats the learned structures and the completed dataset as given, and varies only the reads used for scoring. It therefore answers the question of how much the reported scores would change had a comparable sample of reads been sequenced, and not the broader question of how much the chronologies themselves would change. Assessing the latter would require relearning the graph on every resample, hence rerunning the whole causal discovery and imputation pipeline.
 :::
 
 A complementary metric used to compare our causal-chronology models to the reference is based on the Bayesian network structure itself, as explained in [@sec-fals_tests]. [@fig-falsification_summaries] summarizes the results of the falsification tests conducted to assess whether the corresponding DAG is accepted or rejected based on its fit with the provided data in terms of conditional independencies. Notably, we observe in [@fig-falsification_summaries] that there are always at least two causal-chronology models that pass the tests with very high performance. As for the reference model, it is rejected for *ndhD* and accepted for *ndhB*.
 
+Agreement with, or improvement over, the reference chronology is a statistical comparison between two models of the same data; it does not by itself establish the biological validity of either. Experimental strategies that could provide such a validation are discussed in @sec-discussion.
+
 ### Reliability of the Proposed Methodology {#sec-Reliability}
 
-To conclude our case study, we assess the **reliability** of the proposed methodology from two complementary perspectives: the stability of the estimated causal effects and the validity of the inferred graph structures.
+To conclude our case study, we assess the reliability of the proposed methodology from two complementary perspectives: the stability of the estimated causal effects and the validity of the inferred graph structures.
 
-#### Robustness of causal effect estimates
 
-The causal effects derived in our inference phase—such as the Average Causal Effect (ACE), Natural Direct Effect (NDE), and Natural Indirect Effect (NIE)—are influenced by modeling decisions, including the structure of the underlying graph and the statistical estimators used. To ensure that our results are not artifacts of specific configurations or assumptions, we subject these estimates to robustness checks.
+#### Robustness of causal effect estimates {#sec-Robustness_EF}
 
-These include tests that examine whether effect estimates remain stable under data perturbations, such as subsetting or introducing unrelated variables. Additional checks evaluate whether the estimates degrade appropriately when key assumptions are violated. Taken together, these tests help identify estimates that are likely reliable versus those that may be overly sensitive to modeling choices.
+The estimated causal effects depend on the observational data, the learned causal structure, and the assumptions underlying the estimation procedure. To assess the robustness of the estimated Total Effects (TEs), we perform a series of refutation analyses using the DoWhy Python library. These analyses examine the sensitivity of the estimated effects to changes in the observational sample, the introduction of additional potential confounders, and the replacement of the original treatment with a placebo variable. Therefore, these tests help identify estimates that are likely reliable versus those that may be overly sensitive to modeling choices.
 
-All reported causal effects (presented in [@fig-CR_ndhB] and [@fig-CR_ndhD]) for which such analyses could be conducted passed the relevant robustness checks. Full results are available at our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git).
+For each estimated TE, we apply three refutation procedures: 
 
-::: {#rem-robustness}
-These robustness analyses should be distinguished from cross-method agreement: passing a robustness check indicates that an estimated effect is stable under the corresponding perturbations or modelling checks, but does not imply that different causal discovery algorithms must yield identical effect estimates. Given that the algorithms rely on different structural assumptions and may recover different graphs, some degree of variation across the resulting causal models is expected.
+a) the *data-subset refuter*, which re-estimates the effect using a subset of the observations;
+
+b) the *random-common-cause refuter*, which introduces an additional randomly generated common cause of the treatment and outcome;
+
+c) the *placebo-treatment refuter*, which replaces the original treatment with a placebo treatment to examine whether a spurious causal effect can be obtained under this alternative specification.
+
+
+The corresponding refutation results and p-values are reported in the supplementary material and are available in our [GitHub repository](https://github.com/rmartosprieto/chloroDAG.git). We include in [@tbl-refutation_analysis] a summary of such results. We examined the magnitude of the changes in the estimated total effects (TE) under the different refutation analyses. More precisely, for the data-subset and the random-common-cause refutations, we quantified the relative discrepancy between the original and refuted estimates using the symmetric measure
+
+\begin{equation*}
+\frac{|\widehat{TE}-\widehat{TE^{*}}|}{\max{(|\widehat{TE}|,|\widehat{TE^{*}}|)}} \times 100,
+\end{equation*}
+
+where $\widehat{TE}$ and $\widehat{TE^{*}}$ denote the original and refuted estimates, respectively[^symmetric_comparison]. For the placebo-treatment refutation, we instead report the absolute magnitude of the estimated placebo effect.
+
+[^symmetric_comparison]: This normalization provides a symmetric comparison that does not privilege either estimate as the reference.
+
+
+::: {#tbl-refutation_analysis fig-pos="H" layout-nrow=2}
+
+
+```{python}
+#| echo: false
+#| label: tbl-refutation-ndhB
+#| tbl-cap: "_ndhB_"
+
+import pandas as pd
+import numpy as np
+import re
+from pathlib import Path
+from IPython.display import display, Markdown
+
+
+# CSV paths
+files = {
+    "HC": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_HC_ndhB.csv",
+    "PC": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_PC_ndhB.csv",
+    "LiNGAM": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_LiNGAM_ndhB.csv",
+    "NOTEARS": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_NOTEARS_ndhB.csv"
+}
+
+# column names of the csv files
+col_TE = "Total Effect (TE)"
+col_SUBSET = "Refutation TE_DataSubset"
+col_RANDOM = "Refutation TE_RandCommCause"
+col_PLACEBO = "Refutation TE_Placebo"
+
+# extract the new effect from refutation text
+def extract_new_effect(value):
+    """
+    Extract 'New effect' from a refutation string. Also accepts a numerical value directly. Returns NaN when unavailable.
+    """
+
+    if pd.isna(value):
+        return np.nan
+
+    if isinstance(value, (int, float, np.number)):
+        return float(value)
+
+    text = str(value).strip()
+    if text.upper() == "NA":
+        return np.nan
+
+    match = re.search(r"New effect\s*:\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)", text, flags=re.IGNORECASE)
+    if match:
+        return float(match.group(1))
+
+    # if the cell contains only a numerical string
+    try:
+        return float(text)
+    except ValueError:
+        return np.nan
+
+
+# compute statistics for each method
+discovery_results = {}
+refutation_summary = []
+for discovery_alg, file_path in files.items():
+
+    df = pd.read_csv(file_path)
+    # extract refuted effect estimates
+    df["TE_subset_new"] = df[col_SUBSET].apply(extract_new_effect)
+    df["TE_random_new"] = df[col_RANDOM].apply(extract_new_effect)
+    df["TE_placebo_new"] = df[col_PLACEBO].apply(extract_new_effect)
+
+    df[col_TE] = pd.to_numeric(df[col_TE], errors="coerce")
+
+    # rows with all three refutation analyses available
+    rel_with_all_refutation_analysis = df.dropna(subset=[col_TE, "TE_subset_new", "TE_random_new", "TE_placebo_new"]).copy()
+
+    # relative absolute variation (%)
+    rel_with_all_refutation_analysis["subset_variation"] = (np.abs(rel_with_all_refutation_analysis["TE_subset_new"] - rel_with_all_refutation_analysis[col_TE]) / np.maximum(np.abs(rel_with_all_refutation_analysis["TE_subset_new"]), abs(rel_with_all_refutation_analysis[col_TE])) * 100)
+    rel_with_all_refutation_analysis["random_variation"] = (np.abs(rel_with_all_refutation_analysis["TE_random_new"] - rel_with_all_refutation_analysis[col_TE]) / np.maximum(np.abs(rel_with_all_refutation_analysis["TE_random_new"]), abs(rel_with_all_refutation_analysis[col_TE])) * 100)
+    # absolute placebo effect
+    rel_with_all_refutation_analysis["placebo_abs"] = np.abs(rel_with_all_refutation_analysis["TE_placebo_new"])
+
+    # store rel_with_all_refutation_analysis rows for the overall statistics
+    refutation_summary.append(rel_with_all_refutation_analysis)
+
+    # Statistics for this method
+    discovery_results[discovery_alg] = {
+        "N": len(df),
+        "n": len(rel_with_all_refutation_analysis),
+        "subset_median": rel_with_all_refutation_analysis["subset_variation"].median(),
+        "subset_max": rel_with_all_refutation_analysis["subset_variation"].max(),
+        "random_median": rel_with_all_refutation_analysis["random_variation"].median(),
+        "random_max": rel_with_all_refutation_analysis["random_variation"].max(),
+        "placebo_median": rel_with_all_refutation_analysis["placebo_abs"].median(),
+        "placebo_max": rel_with_all_refutation_analysis["placebo_abs"].max(),
+    }
+
+
+# overall statistics
+refutation_summary = pd.concat(refutation_summary, ignore_index=True)
+
+overall = {
+    "N": sum(result["N"] for result in discovery_results.values()),
+    "n": sum(result["n"] for result in discovery_results.values()),
+    "subset_median": refutation_summary["subset_variation"].median(),
+    "subset_max": refutation_summary["subset_variation"].max(),
+    "random_median": refutation_summary["random_variation"].median(),
+    "random_max": refutation_summary["random_variation"].max(),
+    "placebo_median": refutation_summary["placebo_abs"].median(),
+    "placebo_max": refutation_summary["placebo_abs"].max(),
+}
+
+discovery_results["Overall"] = overall
+
+
+# construct the summary table
+rows = []
+for discovery_alg, results in discovery_results.items():
+
+    rows.append({
+        "Model": discovery_alg,
+        "n/N": f'{results["n"]}/{results["N"]}',
+        "Data subset (%)":
+            f'{results["subset_median"]:.3f} / '
+            f'{results["subset_max"]:.3f}',
+        "Random cause (%)":
+            f'{results["random_median"]:.5f} / '
+            f'{results["random_max"]:.5f}',
+        "Placebo effect":
+            f'{results["placebo_median"]:.6f} / '
+            f'{results["placebo_max"]:.6f}',
+    })
+
+summary_table = pd.DataFrame(rows)
+
+
+# display the table in Quarto
+def markdown_table(df):
+    """
+    Convert a dataframe into a Markdown table without requiring the tabulate package.
+    """
+    headers = list(df.columns)
+    data = df.astype(str).values.tolist()
+
+    lines = [
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join(["---"] * len(headers)) + " |"
+    ]
+
+    for row in data:
+        lines.append("| " + " | ".join(row) + " |")
+
+    return "\n".join(lines)
+
+display(Markdown(markdown_table(summary_table)))
+
+```
+
+
+```{python}
+#| echo: false
+#| label: tbl-refutation-ndhD
+#| tbl-cap: "_ndhD_"
+
+import pandas as pd
+import numpy as np
+import re
+from pathlib import Path
+from IPython.display import display, Markdown
+
+
+# CSV paths
+files = {
+    "HC": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_HC_ndhD.csv",
+    "PC": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_PC_ndhD.csv",
+    "LiNGAM": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_LiNGAM_ndhD.csv",
+    "NOTEARS": "Tables_Causal_Inference/Tables_Refutation_Estimates/refutation_estimates_NOTEARS_ndhD.csv"
+}
+
+# column names of the csv files
+col_TE = "Total Effect (TE)"
+col_SUBSET = "Refutation TE_DataSubset"
+col_RANDOM = "Refutation TE_RandCommCause"
+col_PLACEBO = "Refutation TE_Placebo"
+
+# extract the new effect from refutation text
+def extract_new_effect(value):
+    """
+    Extract 'New effect' from a refutation string. Also accepts a numerical value directly. Returns NaN when unavailable.
+    """
+
+    if pd.isna(value):
+        return np.nan
+
+    if isinstance(value, (int, float, np.number)):
+        return float(value)
+
+    text = str(value).strip()
+    if text.upper() == "NA":
+        return np.nan
+
+    match = re.search(r"New effect\s*:\s*([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)", text, flags=re.IGNORECASE)
+    if match:
+        return float(match.group(1))
+
+    # if the cell contains only a numerical string
+    try:
+        return float(text)
+    except ValueError:
+        return np.nan
+
+
+# compute statistics for each method
+discovery_results = {}
+refutation_summary = []
+for discovery_alg, file_path in files.items():
+
+    df = pd.read_csv(file_path)
+    # extract refuted effect estimates
+    df["TE_subset_new"] = df[col_SUBSET].apply(extract_new_effect)
+    df["TE_random_new"] = df[col_RANDOM].apply(extract_new_effect)
+    df["TE_placebo_new"] = df[col_PLACEBO].apply(extract_new_effect)
+
+    df[col_TE] = pd.to_numeric(df[col_TE], errors="coerce")
+
+    # rows with all three refutation analyses available
+    rel_with_all_refutation_analysis = df.dropna(subset=[col_TE, "TE_subset_new", "TE_random_new", "TE_placebo_new"]).copy()
+
+    # relative absolute variation (%)
+    rel_with_all_refutation_analysis["subset_variation"] = (np.abs(rel_with_all_refutation_analysis["TE_subset_new"] - rel_with_all_refutation_analysis[col_TE]) / np.maximum(np.abs(rel_with_all_refutation_analysis["TE_subset_new"]), abs(rel_with_all_refutation_analysis[col_TE])) * 100)
+    rel_with_all_refutation_analysis["random_variation"] = (np.abs(rel_with_all_refutation_analysis["TE_random_new"] - rel_with_all_refutation_analysis[col_TE]) / np.maximum(np.abs(rel_with_all_refutation_analysis["TE_random_new"]), abs(rel_with_all_refutation_analysis[col_TE])) * 100)
+    # absolute placebo effect
+    rel_with_all_refutation_analysis["placebo_abs"] = np.abs(rel_with_all_refutation_analysis["TE_placebo_new"])
+
+    # store rel_with_all_refutation_analysis rows for the overall statistics
+    refutation_summary.append(rel_with_all_refutation_analysis)
+
+    # Statistics for this method
+    discovery_results[discovery_alg] = {
+        "N": len(df),
+        "n": len(rel_with_all_refutation_analysis),
+        "subset_median": rel_with_all_refutation_analysis["subset_variation"].median(),
+        "subset_max": rel_with_all_refutation_analysis["subset_variation"].max(),
+        "random_median": rel_with_all_refutation_analysis["random_variation"].median(),
+        "random_max": rel_with_all_refutation_analysis["random_variation"].max(),
+        "placebo_median": rel_with_all_refutation_analysis["placebo_abs"].median(),
+        "placebo_max": rel_with_all_refutation_analysis["placebo_abs"].max(),
+    }
+
+
+# overall statistics
+refutation_summary = pd.concat(refutation_summary, ignore_index=True)
+
+overall = {
+    "N": sum(result["N"] for result in discovery_results.values()),
+    "n": sum(result["n"] for result in discovery_results.values()),
+    "subset_median": refutation_summary["subset_variation"].median(),
+    "subset_max": refutation_summary["subset_variation"].max(),
+    "random_median": refutation_summary["random_variation"].median(),
+    "random_max": refutation_summary["random_variation"].max(),
+    "placebo_median": refutation_summary["placebo_abs"].median(),
+    "placebo_max": refutation_summary["placebo_abs"].max(),
+}
+
+discovery_results["Overall"] = overall
+
+
+# construct the summary table
+rows = []
+for discovery_alg, results in discovery_results.items():
+
+    rows.append({
+        "Model": discovery_alg,
+        "n/N": f'{results["n"]}/{results["N"]}',
+        "Data subset (%)":
+            f'{results["subset_median"]:.3f} / '
+            f'{results["subset_max"]:.3f}',
+        "Random cause (%)":
+            f'{results["random_median"]:.5f} / '
+            f'{results["random_max"]:.5f}',
+        "Placebo effect":
+            f'{results["placebo_median"]:.6f} / '
+            f'{results["placebo_max"]:.6f}',
+    })
+
+summary_table = pd.DataFrame(rows)
+
+
+# display the table in Quarto
+def markdown_table(df):
+    """
+    Convert a dataframe into a Markdown table without requiring the tabulate package.
+    """
+    headers = list(df.columns)
+    data = df.astype(str).values.tolist()
+
+    lines = [
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join(["---"] * len(headers)) + " |"
+    ]
+
+    for row in data:
+        lines.append("| " + " | ".join(row) + " |")
+
+    return "\n".join(lines)
+
+display(Markdown(markdown_table(summary_table)))
+
+```
+
+Summary of refutation analyses across causal discovery methods. *n* refers to the number of DAG relations that have been submitted to the refutation tests out of *N* retained DAG relationships from the causal inference step of our pipeline (see [@sec-quant_CausalEffects]). Each cell gives the median / maximum over the analysed relations: relative discrepancy (%) between original and refuted TE for the data-subset and random-common-cause refuters, absolute estimated effect for the placebo refuter. The number of analysed relationships (n/N) reflects the fact that refutation results were reported only for relationships with an identified mediator, for which the direct and indirect effect estimates were available.
 :::
+
+
+For *ndhB*, the results suggest an overall high degree of robustness, particularly with respect to the random-common-cause refutation, which produces negligible changes in the estimated causal effects (median relative discrepancy of 0.0577%). The data-subset refutation also yields limited variations for most relationships (median of 1.299%), although a few cases exhibit substantially larger discrepancies, reaching up to 100%. These isolated deviations suggest some sensitivity to data selection for specific causal relationships. The placebo analysis provides an additional diagnostic, with consistently small absolute placebo effects.
+
+For *ndhD*, the estimated causal effects exhibit particularly high stability across the refutation analyses. Both data-subset and random-common-cause produce very small relative discrepancies (median values below 0.31%), with even the largest observed variations remaining below 1.8%. These results provide consistent evidence of the stability of the estimated effects under the considered perturbations. The placebo analysis offers complementary information on the absence of substantial spurious effects under the alternative treatment specification.
+
+Overall, these results provide evidence that the estimated TEs for which refutation analyses could be completed are highly stable with respect to the specific perturbations considered. In particular, the limited discrepancies observed under the data-subset and random-common-cause refutations suggest that the estimated effects are not strongly dependent on the specific data configuration. However, these analyses should not be interpreted as independent validation of the causal effects or as proof that all potential sources of bias have been ruled out. Their interpretation is also distinct from cross-method agreement, since different causal discovery algorithms may yield different graphical structures and consequently different causal effect estimates.
+
 
 #### Consistency of learned graph structures {#sec-fals_tests}
 
@@ -1123,6 +1350,8 @@ A key practical challenge stemmed from the presence of numerous missing values i
 
 Our contribution lies primarily in an innovative use of causal discovery for a nonstandard purpose, namely, the inference of chronological ordering among post-transcriptional maturation events. Furthermore, the proposed framework naturally yields testable hypotheses and experimentally verifiable predictions. If the assumptions required for causal identification hold, the estimated causal effects can be interpreted as intervention effects and, in this sense, are conceptually related to those that could be estimated in randomized controlled trials. They may therefore provide useful guidance for the design of laboratory experiments. This interpretation is conditional on the validity of the causal model and its underlying assumptions, and should not be taken to imply equivalence between observational estimates and experimental estimates. These effects may also provide a basis for more sophisticated causal analyses, including counterfactual reasoning and targeted *what-if* questions, thereby enriching the interpretative power of long-read transcriptomic studies. These perspectives are aligned with discussions held with the project leaders of [@Long_Reads_GuilcherEtAl].
 
+**Towards experimental validation.** The validation reported here is statistical (model fit, refutation and falsification tests, comparison with a reference chronology derived from the same data); it does not establish that the inferred timelines reflect the actual order of maturation events in the chloroplast. Two types of experiments could address this question directly. First, the causal models predict the effects of interventions, and such interventions are feasible: in plastids, the editing of a given site depends on site-specific nucleus-encoded factors, mostly pentatricopeptide repeat (PPR) proteins [@Small2000], so that a loss-of-function mutant of the factor responsible for event $A$ approximately implements $\mathrm{do}(A=0)$. Long-read sequencing of *ndhB* and *ndhD* transcripts in such mutants would allow the observed frequency of each event $B$ to be compared with the prediction $P(B=1 \mid \mathrm{do}(A=0))$ of each model, focusing on edges with large estimated effects or on which the four discovery algorithms disagree. Second, the temporal reading of the causal DAG (cf. @rem-chron_causality) could be tested with time-resolved data, for instance by metabolic labelling of newly synthesised RNA followed by a chase, or along a developmental series, which would reveal the order in which events are actually acquired, independently of any reference model.
+
 In summary, we present a principled, flexible, and data-driven framework for exploring gene regulation chronology. By combining causal discovery, statistical inference, and domain expertise, it establishes a foundation for reproducible, hypothesis-driven research in molecular biology.
 
 # References {.unnumbered}
@@ -1151,7 +1380,7 @@ While the resulting graphs were more interpretable and robust, it is worth notin
 
 The chronology is obtained from the graph of Step 1 by keeping, for each outcome, the single incoming edge with the largest estimated causal effect. This yields a directed tree (or forest) and discards the relations of lower estimated impact. To assess what this selection contributes, we compare the pruned chronology (Step 2) with the unpruned graph of Step 1 on three quantities: the number of retained edges, the _coverage_ (share of event pairs ordered by the graph through transitive reachability), and the _agreement with the reference chronology_ (share of pairs ordered by the Guilcher chronology that the candidate graph orders consistently). Bayesian scores are computed on the imputed working data, with every model scored on the same set of events (cf. @rem-scoring).
 
-The results are summarised in @tbl-ablation-step2. Pruning systematically reduces the graph (coverage drops on average from $0.65$ to $0.42$) while preserving or improving the agreement with the reference chronology in eleven of the twelve gene/method combinations. However, it does not improve the Bayesian scores: on the full imputed data, the BIC is better for the unpruned Step-1 graph in eight of twelve cases. In other words, the effect-based selection is best interpreted as a **parsimony/interpretability heuristic**: it retains the dominant chronological relations without degrading their agreement with the reference, but it should not be presented as improving the statistical fit of the model. Scripts and full results are available in the `comparisons/ablation/` directory.
+The results are summarised in @tbl-ablation-step2. Pruning systematically reduces the graph (coverage drops on average from $0.65$ to $0.45$) while preserving or improving the agreement with the reference chronology in eleven of the twelve gene/method combinations. However, it does not improve the Bayesian scores: on the full imputed data, the BIC is better for the unpruned Step-1 graph in eight of twelve cases. In other words, the effect-based selection is best interpreted as a *parsimony/interpretability heuristic*: it retains the dominant chronological relations without degrading their agreement with the reference, but it should not be presented as improving the statistical fit of the model. Scripts and full results are available in the `comparisons/ablation/` directory.
 
 ```{python}
 #| label: tbl-ablation-step2
@@ -1160,8 +1389,8 @@ The results are summarised in @tbl-ablation-step2. Pruning systematically reduce
 
 import pandas as pd
 
-_metrics = pd.read_csv("Ablation/ablation_metrics.csv")
-_scores = pd.read_csv("Ablation/ablation_scores_imputed.csv")
+_metrics = pd.read_csv("comparisons/ablation/results/ablation_metrics.csv")
+_scores = pd.read_csv("comparisons/ablation/results/ablation_scores_imputed.csv")
 _labels = {"ndhB": "ndhB", "ndhB_with_intron": "ndhB + intron", "ndhD": "ndhD"}
 
 _rows = []
@@ -1184,9 +1413,60 @@ for _ds in ["ndhB", "ndhB_with_intron", "ndhD"]:
 pd.DataFrame(_rows)
 ```
 
+## Tolerance on the estimated effects (Step 2) {#sec-tolerance}
+
+The effect-based selection of Step 2 retains, for each outcome, the strongest incoming relation among those whose estimated effect is *strictly positive* (cf. [@def-CausalEffect]). Positivity alone is a permissive criterion: an effect of the order of the numerical noise introduced by imputation and estimation would pass it. We therefore examine how the chronologies behave when the criterion is replaced by
+
+$$
+\text{keep the strongest incoming relation among those with } \widehat{TE} > \tau ,
+$$
+
+for a range of tolerances $\tau$, the published chronologies corresponding to $\tau = 0$.
+
+A natural data-driven value for $\tau$ is provided by the placebo refutation of [@sec-Robustness_EF]. Under that refuter the treatment is replaced by an independent variable, so the effects it produces measure, on these data, what an estimated effect indistinguishable from noise looks like. We take $\tau$ to be the largest absolute placebo effect observed over the four methods, namely $0.0048$ for *ndhB* and $0.0020$ for *ndhD*.
+
+The outcome is reported in @tbl-tolerance. The chronologies are almost entirely insensitive to this tolerance: at the placebo-derived value, ten of the twelve chronologies are unchanged, and the only modification is the removal of one and the same relation, $\text{ndhB}\_97016 \rightarrow \text{ndhB}\_96439$, from the NOTEARS chronology of *ndhB*, in both the intron-free and the intron-including variants. Its estimated effect is $0.0012$, below the largest placebo effect measured on the same gene. The relations that survive are not all far from the tolerance: the smallest of them exceeds it by a factor of less than two, and eight of the seventy-five lie below $0.05$. The bulk of the chronologies is nevertheless well clear of the noise scale, the median retained effect being $0.24$, that is some sixty times the tolerance. Raising $\tau$ further, to values no longer justified by the placebo analysis, eventually removes relations from the weaker chronologies, as the last columns of @tbl-tolerance show.
+
+Two conclusions follow. The chronologies reported in this work are essentially unchanged under a noise-calibrated tolerance, so that their reading does not rest on the permissiveness of the positivity criterion; and such a tolerance is an inexpensive safeguard, which we recommend applying, since it discards the one relation of the study that cannot be told apart from a spurious one. The handful of retained relations that sit within an order of magnitude of the tolerance should, conversely, be read with corresponding caution.
+
+```{python}
+#| label: tbl-tolerance
+#| echo: false
+#| tbl-cap: "Sensitivity of the chronologies to a tolerance $\\tau$ on the estimated effects. For each gene and method the table gives the number of retained relations, with $\\tau = 0$ the rule used in the manuscript. The column $\\tau_{\\text{placebo}}$ uses the largest absolute placebo effect of the gene (0.0048 for *ndhB*, 0.0020 for *ndhD*); a bullet marks a chronology identical to the published one."
+
+import pandas as pd
+
+_tol = pd.read_csv("comparisons/ablation/results/tolerance_sensitivity.csv")
+_labels = {"ndhB": "ndhB", "ndhB_with_intron": "ndhB + intron", "ndhD": "ndhD"}
+
+_rows = []
+for _ds in ["ndhB", "ndhB_with_intron", "ndhD"]:
+    _sub_ds = _tol[_tol.dataset == _ds]
+    _tau_pl = float(_sub_ds[_sub_ds.is_placebo_scale == 1].tau.iloc[0])
+    for _m in ["HC", "PC", "LiNGAM", "NOTEARS"]:
+        _sub = _sub_ds[_sub_ds.method == _m]
+
+        def _cell(tau):
+            _r = _sub[(_sub.tau - tau).abs() < 1e-9].iloc[0]
+            _mark = "\u2022" if int(_r.same_as_published) else ""
+            return f"{int(_r.n_edges)}{_mark}"
+
+        _rows.append({
+            "Gene": _labels[_ds],
+            "Method": _m,
+            "\u03c4 = 0": _cell(0.0),
+            "\u03c4 placebo": _cell(_tau_pl),
+            "\u03c4 = 0.01": _cell(0.01),
+            "\u03c4 = 0.02": _cell(0.02),
+            "\u03c4 = 0.05": _cell(0.05),
+            "\u03c4 = 0.10": _cell(0.10),
+        })
+pd.DataFrame(_rows)
+```
+
 ## Causal inference results {#sec-causal_inference_results}
 
-The causal effects shown in these figures exhibit substantial variability across the different causal discovery methods. This variability is expected because the causal inference stage is performed on the graph identified by each discovery algorithm, so differences in the learned graphical structure and in the corresponding adjustment sets can lead to different estimated effects. The results should therefore not be interpreted as four independent estimates of a single, uniquely identified causal model. Rather, they represent alternative causal-chronology models obtained under different structural-learning assumptions. The robustness of the estimated effects to the corresponding modelling choices is assessed separately in Section [@sec-Reliability], where the effects for which such analyses could be conducted were found to pass the relevant robustness checks.
+The causal effects shown in these figures exhibit substantial variability across the different causal discovery methods. This variability is expected because the causal inference stage is performed on the graph identified by each discovery algorithm, so differences in the learned graphical structure and in the corresponding adjustment sets can lead to different estimated effects. The results should therefore not be interpreted as four independent estimates of a single, uniquely identified causal model. Rather, they represent alternative causal-chronology models obtained under different structural-learning assumptions. The robustness of the estimated effects to the corresponding modelling choices is assessed separately in [@sec-Reliability], where the effects for which such analyses could be conducted were found to pass the relevant robustness checks.
 
 ::: {#fig-CR_ndhB fig-pos="H" layout="[[1,-0.3,1], [1,-0.3,1]]"}
 
